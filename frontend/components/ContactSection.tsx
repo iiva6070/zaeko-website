@@ -1,4 +1,5 @@
 "use client";
+import { useState, type FormEvent } from "react";
 
 import {
   Phone,
@@ -12,6 +13,52 @@ import {
 import "./ContactSection.css";
 
 export function ContactSection() {
+const [isSending, setIsSending] = useState(false);
+const [successMessage, setSuccessMessage] = useState("");
+const [errorMessage, setErrorMessage] = useState("");
+
+async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  setIsSending(true);
+  setSuccessMessage("");
+  setErrorMessage("");
+
+  const form = e.currentTarget;
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Slanje upita nije uspjelo.");
+    }
+
+    setSuccessMessage(
+      "Vaš upit je uspješno poslat! Kontaktiraćemo vas u najkraćem mogućem roku."
+    );
+
+    form.reset();
+
+  } catch (error) {
+    setErrorMessage(
+      error instanceof Error
+        ? error.message
+        : "Došlo je do greške. Pokušajte ponovo."
+    );
+  } finally {
+    setIsSending(false);
+  }
+}
   return (
     <section id="kontakt" className="contactSection">
       <div className="contactContainer">
@@ -39,11 +86,8 @@ export function ContactSection() {
             <h3>Pošaljite nam upit</h3>
 
             <form
-              className="contactForm"
-              onSubmit={(e) => {
-                e.preventDefault();
-                alert("Slanje upita još nije omogućeno.");
-              }}
+            className="contactForm"
+            onSubmit={handleSubmit}
             >
 
               <div className="formRow">
@@ -160,15 +204,27 @@ export function ContactSection() {
               </p>
 
               <button
-                type="submit"
-                className="contactSubmit"
-              >
-                <Send size={18} />
-                Pošaljite upit
-              </button>
+            type="submit"
+            className="contactSubmit"
+            disabled={isSending}
+            >
+            <Send size={18} />
+            {isSending ? "Slanje upita..." : "Pošaljite upit"}
+            </button>
 
+            {successMessage && (
+            <div className="contactSuccess" role="status">
+                {successMessage}
+            </div>
+            )}
+
+            {errorMessage && (
+            <div className="contactError" role="alert">
+                {errorMessage}
+            </div>
+            )}
             </form>
-          </div>
+            </div>
 
           {/* DIREKTAN KONTAKT */}
 
