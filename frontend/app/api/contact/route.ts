@@ -40,6 +40,20 @@ export async function POST(request: Request) {
       );
     }
 
+     // Validacija broja telefona
+        const phoneRegex = /^\+?[0-9]{6,15}$/;
+
+        if (
+        phone !== undefined &&
+        phone !== "" &&
+        (typeof phone !== "string" || !phoneRegex.test(phone))
+        ) {
+        return NextResponse.json(
+            { error: "Broj telefona nije validan." },
+            { status: 400 }
+        );
+        }
+
     // Nazivi usluga
     const services: Record<string, string> = {
       "zastita-na-radu": "Zaštita na radu",

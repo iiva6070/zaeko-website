@@ -16,7 +16,7 @@ export function ContactSection() {
 const [isSending, setIsSending] = useState(false);
 const [successMessage, setSuccessMessage] = useState("");
 const [errorMessage, setErrorMessage] = useState("");
-
+const [messageLength, setMessageLength] = useState(0);
 async function handleSubmit(e: FormEvent<HTMLFormElement>) {
   e.preventDefault();
 
@@ -48,6 +48,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     );
 
     form.reset();
+    setMessageLength(0);
 
   } catch (error) {
     setErrorMessage(
@@ -103,6 +104,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                     type="text"
                     placeholder="Vaše ime i prezime"
                     required
+                    maxLength={100}
                   />
                 </div>
 
@@ -116,6 +118,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                     name="company"
                     type="text"
                     placeholder="Naziv preduzeća"
+                    maxLength={100}
                   />
                 </div>
 
@@ -134,6 +137,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                     type="email"
                     placeholder="vas@email.com"
                     required
+                    maxLength={100}
                   />
                 </div>
 
@@ -147,7 +151,15 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                     name="phone"
                     type="tel"
                     placeholder="+387..."
-                  />
+                    maxLength={20}
+                    pattern="\+?[0-9]{6,15}"
+                    title="Unesite validan broj telefona."
+                    onChange={(e) => {
+                        e.target.value = e.target.value
+                        .replace(/[^0-9+]/g, "")
+                        .replace(/(?!^)\+/g, "");
+                    }}
+                    />
                 </div>
 
               </div>
@@ -185,23 +197,34 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                 </select>
               </div>
 
-              <div className="formGroup">
+          <div className="formGroup">
                 <label htmlFor="message">
-                  Vaša poruka *
+                    Vaša poruka *
                 </label>
 
                 <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  placeholder="Kako vam možemo pomoći?"
-                  required
+                    id="message"
+                    name="message"
+                    rows={5}
+                    placeholder="Kako vam možemo pomoći?"
+                    maxLength={2000}
+                    onChange={(e) => setMessageLength(e.target.value.length)}
+                    required
                 />
-              </div>
+
+                <span className="characterCounter">
+                    {messageLength} / 2000
+                </span>
+                </div>
 
               <p className="requiredNote">
                 * Obavezna polja
               </p>
+           <p className="privacyNotice">
+                Podaci koje unesete u kontakt formu koriste se
+                u svrhu obrade vašeg upita i uspostavljanja
+                poslovne komunikacije.
+           </p>
 
               <button
             type="submit"
