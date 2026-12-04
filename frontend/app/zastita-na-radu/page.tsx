@@ -74,7 +74,7 @@ export default function ZastitaNaRadu() {
               <div className={styles.heroLine} />
 
               <p>
-                Pružamo stručne usluge iz oblasti zaštite na radu
+                Pružamo sveobuhvatnu podršku iz oblasti zaštite na radu
                 i zaštite zdravlja radnika, sa ciljem sprečavanja
                 povreda, unapređenja bezbjednosti radnog okruženja
                 i ispunjavanja zakonskih obaveza poslodavaca.
