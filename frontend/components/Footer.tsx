@@ -63,7 +63,9 @@ export function Footer() {
 
   <div>
     <h4>Radno vrijeme</h4>
-    <p>Ponedjeljak – petak: 07:00 – 15:00</p>
+    <p>Ponedjeljak – petak: 
+        <br/>
+        07:00 – 15:00</p>
   </div>
 </div>
 

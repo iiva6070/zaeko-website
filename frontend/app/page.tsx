@@ -5,6 +5,7 @@ import styles from "./page.module.css";
 import Image from "next/image";
 import { Footer } from "../components/Footer";
 import { ContactModal } from "../components/ContactModal";
+import { Award, ShieldCheck, Leaf } from "lucide-react";
 
 export default function Home() {
   return (
@@ -25,22 +26,41 @@ export default function Home() {
           </h1>
 
           <p className={styles.description}>
-            ZAEKO pruža stručne usluge iz oblasti zaštite na
-            radu, zaštite životne sredine i zaštite od požara.
-            Naš cilj je odgovorno poslovanje i očuvanje
-            životne sredine.
+             ZAEKO pruža stručne usluge iz oblasti zaštite na radu,
+              zaštite životne sredine i zaštite od požara.
+              Naša misija je stvaranje sigurnog radnog okruženja
+              i očuvanje prirodnih resursa kroz pouzdana rješenja
+              prilagođena potrebama svakog klijenta.
           </p>
 
           <div className={styles.buttons}>
-            <Link
-              href="/zastita-na-radu"
+            <a
+              href="#usluge"
               className={styles.primaryButton}
             >
               Istražite naše usluge
-            </Link>
+            </a>
             <ContactModal
                buttonClassName={styles.secondaryButton}
             />
+            <div className={styles.heroFeatures}>
+
+            <div className={styles.heroFeature}>
+              <Award size={26} strokeWidth={1.6} />
+              <span>Stručnost i kvalitet</span>
+            </div>
+
+            <div className={styles.heroFeature}>
+              <ShieldCheck size={26} strokeWidth={1.6} />
+              <span>Sigurnost i pouzdanost</span>
+            </div>
+
+            <div className={styles.heroFeature}>
+              <Leaf size={26} strokeWidth={1.6} />
+              <span>Održiva rješenja</span>
+            </div>
+
+          </div>
           </div>
          </div>
         </div>
@@ -78,22 +98,19 @@ export default function Home() {
       </h2>
 
       <p>
-        Preduzeće „Zaštita, ekologija i projektovanje“
-        d.o.o. Bijeljina (ZAEKO) već više od decenije
-        pruža stručne usluge iz oblasti zaštite životne
-        sredine, zaštite na radu i zaštite od požara.
+       Preduzeće „Zaštita, ekologija i projektovanje“ d.o.o. Bijeljina (ZAEKO) svoje poslovanje temelji na stručnosti, profesionalnoj odgovornosti i kontinuiranom unapređenju kvaliteta usluga.
       </p>
 
       <p>
-        Preduzeće posjeduje licence nadležnih organa za
-        obavljanje poslova iz navedenih oblasti, što nam
-        omogućava da pružimo sveobuhvatnu stručnu podršku
-        na jednom mjestu.
+       Naš tim okuplja visokokvalifikovane stručnjake različitih profila, od inženjera do doktora nauka, povezujući dugogodišnje iskustvo sa znanjem novih generacija. Kontinuirano ulažemo u zapošljavanje i profesionalni razvoj mladih kadrova.
       </p>
 
       <p>
-        Pored toga, ZAEKO posjeduje međunarodni
-        sertifikat ISO 9001 za sistem upravljanja kvalitetom.
+        Preduzeće raspolaže odgovarajućim instrumentima, uređajima i tehničkom opremom neophodnom za kvalitetno i pouzdano obavljanje poslova, uz kontinuirano unapređenje tehničkih kapaciteta.
+      </p>
+
+      <p>
+       ZAEKO posjeduje licence nadležnih organa za obavljanje poslova iz svojih oblasti djelatnosti, kao i međunarodni sertifikat ISO 9001 za sistem upravljanja kvalitetom.
       </p>
 
       <p>
@@ -109,7 +126,7 @@ export default function Home() {
 
 
       
-<section className={styles.services}>
+<section id="usluge" className={styles.services}>
   <div className={styles.servicesHeading}>
     <p className={styles.sectionLabel}>NAŠE DJELATNOSTI</p>
     <h2 className={styles.sectionTitle}>

@@ -22,3 +22,17 @@ html {
     scroll-behavior: auto;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+#usluge {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

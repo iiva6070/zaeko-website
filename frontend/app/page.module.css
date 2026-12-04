@@ -11,11 +11,11 @@
 
 .hero {
   position: relative;
-  min-height: 620px;
+  min-height: 65vh;
   display: flex;
   align-items: center;
   color: white;
-  padding: 70px 24px;
+  padding: 70px 6%;
 
   background-image:
     linear-gradient(
@@ -84,7 +84,7 @@
 }
 
 .title {
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(32px, 3.8vw, 58px);
   line-height: 1.15;
   max-width: 780px;
   font-weight: 750;
@@ -500,4 +500,56 @@
   font-size: inherit;
 }
 
+/* HERO - VRIJEDNOSTI PREDUZEĆA */
+
+.heroFeatures {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(220, 229, 216, 0.25);
+}
+
+.heroFeature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dce5d8;
+}
+
+.heroFeature svg {
+  flex-shrink: 0;
+  color: #c5dfca;
+}
+
+.heroFeature span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* MOBILNA VERZIJA */
+
+@media (max-width: 600px) {
+  .heroFeatures {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(220, 229, 216, 0.25);
+}
+
+  .heroFeature span {
+    font-size: 13px;
+  }
+
+  .heroFeature svg {
+    width: 22px;
+    height: 22px;
+  }
+}
 

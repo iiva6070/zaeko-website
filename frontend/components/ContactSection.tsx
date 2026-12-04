@@ -71,7 +71,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
             KONTAKTIRAJTE NAS
           </span>
 
-          <h2>Kako vam možemo pomoći?</h2>
+          <h2>Kako Vam možemo pomoći?</h2>
 
           <p>
             Za dodatne informacije o našim uslugama,
@@ -150,7 +150,7 @@ async function handleSubmit(e: FormEvent<HTMLFormElement>) {
                     id="phone"
                     name="phone"
                     type="tel"
-                    placeholder="+387..."
+                    placeholder="Vaš broj telefona..."
                     maxLength={20}
                     pattern="\+?[0-9]{6,15}"
                     title="Unesite validan broj telefona."
