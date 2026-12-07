@@ -39,8 +39,8 @@ const licenseGroups = [
       },
       {
         name: "Licenca za mjerenje fizičkih, hemijskih i bioloških štetnosti i mikroklime – uslova radne sredine",
-        number: "1-O/2018",
-        date: "12.02.2018.",
+        number: "1-URS/2026",
+        date: "09.02.2026.",
       },
       {
         name: "Licenca iz oblasti zaštite na radu u prostoru ugroženom eksplozivnom atmosferom",
