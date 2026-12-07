@@ -69,7 +69,7 @@ export default function ZastitaZivotneSredine() {
               <div className={styles.heroLine} />
 
               <p>
-                Pružamo stručne usluge iz oblasti zaštite
+                Nudimo specijalizovana rješenja iz oblasti zaštite
                 životne sredine, usmjerene na očuvanje
                 prirodnih resursa, sprečavanje zagađenja
                 i odgovorno upravljanje životnom sredinom.

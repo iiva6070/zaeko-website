@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Footer } from "../components/Footer";
 import { ContactModal } from "../components/ContactModal";
 import { Award, ShieldCheck, Leaf } from "lucide-react";
+import { Gallery } from "../components/Gallery";
 
 export default function Home() {
   return (
@@ -207,6 +208,7 @@ export default function Home() {
     </article>
   </div>
 </section>
+   <Gallery/>
      <Footer />
     </main>
   );

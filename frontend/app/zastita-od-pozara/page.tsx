@@ -70,7 +70,7 @@ export default function ZastitaOdPozara() {
               <div className={styles.heroLine} />
 
               <p>
-                Pružamo stručne usluge iz oblasti zaštite
+                Obezbeđujemo pouzdana rješenja iz oblasti zaštite
                 od požara, usmjerene na prevenciju,
                 smanjenje rizika i povećanje bezbjednosti
                 ljudi, imovine i radnog okruženja.
