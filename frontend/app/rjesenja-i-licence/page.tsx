@@ -7,26 +7,49 @@ import {
   FileCheck,
   Flame,
   Check,
+  FileText,
+  ExternalLink,
 } from "lucide-react";
 
 import styles from "./page.module.css";
 
-const licenseGroups = [
-  {
-    title: "Zaštita životne sredine",
-    icon: Leaf,
-    items: [
-      {
-        name: "Licenca za obavljanje djelatnosti iz oblasti zaštite životne sredine",
-        number: "28-E/07",
-        date: "09.12.2015.",
-      },
-      {
-        name: "Rješenje o ispunjenosti uslova za obavljanje djelatnosti iz oblasti zaštite životne sredine",
-        number: "28-E/07",
-        date: "09.12.2015.",
-      },
-    ],
+type LicenseItem = {
+  name: string;
+  number: string;
+  date: string;
+  validUntil?: string;
+  documentNumber?: string;
+  pdf?: string;
+  details?: string[];
+};
+
+type LicenseGroup = {
+  title: string;
+  icon: typeof Leaf;
+  items: LicenseItem[];
+};
+
+const licenseGroups: LicenseGroup[] = [
+  
+    {
+  title: "Zaštita životne sredine",
+  icon: Leaf,
+  items: [
+    {
+      name: "Licenca za obavljanje djelatnosti iz oblasti zaštite životne sredine",
+      number: "28-E/07",
+      date: "08.12.2023.",
+      //validUntil: "08.12.2027.",
+      pdf: "/documents/licence/ekologija-2023.pdf",
+    },
+    {
+      name: "Rješenje o ispunjenosti uslova za obavljanje djelatnosti iz oblasti zaštite životne sredine",
+      number: "15.4.1-96-215/23",
+      date: "08.12.2023.",
+      pdf: "/documents/licence/ekologija-2023.pdf",
+    },
+  ],
+
   },
   {
     title: "Zaštita na radu",
@@ -41,6 +64,7 @@ const licenseGroups = [
         name: "Licenca za mjerenje fizičkih, hemijskih i bioloških štetnosti i mikroklime – uslova radne sredine",
         number: "1-URS/2026",
         date: "09.02.2026.",
+         pdf: "/documents/licence/radna-sredina-2026.pdf",
       },
       {
         name: "Licenca iz oblasti zaštite na radu u prostoru ugroženom eksplozivnom atmosferom",
@@ -53,6 +77,14 @@ const licenseGroups = [
           "Obavljanje preventivnih i periodičnih pregleda i ispitivanja sredstava za rad i uslova radne sredine, u smislu zaštite na radu, u prostoru ugroženom eksplozivnom atmosferom",
         ],
       },
+      {
+          name: "Licenca za obavljanje poslova zaštite i zdravlja na radu, pregleda i ispitivanja sredstava za rad i sredstava i opreme za ličnu zaštitu na radu",
+          number: "8/2025",
+          date: "13.06.2025.",
+          validUntil: "13.06.2029.",
+          documentNumber: "16-04/3-170-267/2025",
+          pdf: "/documents/licence/zastita-na-radu-2025.pdf",
+        },
     ],
   },
   {
@@ -76,9 +108,11 @@ const licenseGroups = [
     icon: Flame,
     items: [
       {
-        name: "Rješenje za vršenje poslova davanja stručne ocjene o primjeni propisa, standarda i drugih normativa zaštite od požara u tehničkoj dokumentaciji i izradu elaborata zaštite od požara kao priloga projektnoj dokumentaciji za građenje objekta",
-        number: "D/P-4-215-348/08",
-        date: "22.06.2008.",
+        name: "Rješenje za vršenje poslova izrade elaborata zaštite od požara uz tehničku dokumentaciju za građenje objekata",
+        number: "06/1-1-215-732/26",
+        date: "16.04.2026.",
+        //validUntil: "16.04.2031.",
+        pdf: "/documents/licence/zastita-od-pozara-2026.pdf",
       },
     ],
   },
@@ -149,49 +183,82 @@ export default function RjesenjaILicence() {
 
                     <ul className={styles.licenseList}>
                       {group.items.map((item) => (
-                        <li
-                          key={item.name}
-                          className={styles.licenseItem}
-                        >
-                          <Check
-                            size={19}
-                            strokeWidth={2}
-                            className={styles.checkIcon}
-                            aria-hidden="true"
-                          />
+                          <li
+                            key={item.name}
+                            className={styles.licenseItem}
+                          >
+                            <Check
+                              size={19}
+                              strokeWidth={2}
+                              className={styles.checkIcon}
+                              aria-hidden="true"
+                            />
 
-                          <div className={styles.licenseContent}>
-                            <h4>{item.name}</h4>
+                            <div className={styles.licenseContent}>
+                              <h4>{item.name}</h4>
 
-                            <div className={styles.licenseMeta}>
-                              <span>
-                                Broj: {item.number}
-                              </span>
+                              <div className={styles.licenseMeta}>
+                                <span>
+                                  Broj: {item.number}
+                                </span>
 
-                              <span>
-                                Datum izdavanja: {item.date}
-                              </span>
+                                {item.documentNumber && (
+                                  <span>
+                                    Broj dokumenta: {item.documentNumber}
+                                  </span>
+                                )}
+
+                                <span>
+                                  Datum izdavanja: {item.date}
+                                </span>
+
+                                {item.validUntil && (
+                                  <span>
+                                    Važi do: {item.validUntil}
+                                  </span>
+                                )}
+                              </div>
+
+                              {item.details && (
+                                <details className={styles.licenseDetails}>
+                                  <summary>
+                                    Detalji ovlašćenja
+                                  </summary>
+
+                                  <ul>
+                                    {item.details.map((detail) => (
+                                      <li key={detail}>
+                                        {detail}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </details>
+                              )}
                             </div>
 
-                            {item.details && (
-                              <details className={styles.licenseDetails}>
-                                <summary>
-                                  Detalji ovlašćenja
-                                </summary>
+                            {item.pdf && (
+                              <div className={styles.licenseDocument}>
+                                <a
+                                  href={item.pdf}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={styles.pdfButton}
+                                  aria-label={`Pogledajte dokument: ${item.name} (PDF, novi tab)`}
+                                >
+                                  <FileText size={21} strokeWidth={1.7} />
 
-                                <ul>
-                                  {item.details.map((detail) => (
-                                    <li key={detail}>
-                                      {detail}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </details>
+                                  <span>Pogledajte dokument</span>
+
+                                  <ExternalLink size={15} />
+                                </a>
+
+                                <span className={styles.pdfLabel}>
+                                  PDF dokument
+                                </span>
+                              </div>
                             )}
-
-                          </div>
-                        </li>
-                      ))}
+                          </li>
+                        ))}
                     </ul>
                   </article>
                 );
