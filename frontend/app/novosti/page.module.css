@@ -1,0 +1,350 @@
+/* NASLOVNA SEKCIJA */
+
+.hero {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(18, 59, 45, 0.97) 0%,
+      rgba(18, 59, 45, 0.85) 30%,
+      rgba(18, 59, 45, 0.35) 65%,
+      rgba(18, 59, 45, 0.05) 100%
+    ),
+    url("/images/novosti-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.heroContainer {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+.heroContent {
+  max-width: 600px;
+  color: #ffffff;
+}
+
+.heroLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #b5d5bd;
+  margin-bottom: 16px;
+}
+
+.heroContent h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.heroLine {
+  width: 65px;
+  height: 3px;
+  background: #92bf99;
+  margin: 24px 0;
+}
+
+.heroContent p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e0ede5;
+  margin: 0;
+}
+
+/* SEKCIJA NOVOSTI */
+
+.newsSection {
+  background: #f0f2ec;
+  padding: 75px 6% 90px;
+}
+
+.newsContainer {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.newsHeading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #43846a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.sectionLabel::before,
+.sectionLabel::after {
+  content: "";
+  width: 55px;
+  height: 2px;
+  background: #a8d5ae;
+}
+
+.newsHeading h2 {
+  color: #173e32;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 750;
+  margin: 0 0 16px;
+}
+
+.newsHeading p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #65766c;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* KATEGORIJE */
+
+.categories {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.categoryButton {
+  padding: 11px 22px;
+  border: 1px solid #d5e2d4;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #235b45;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.categoryButton:hover {
+  background: #e1ebe0;
+}
+
+.activeCategory,
+.activeCategory:hover {
+  background: #235b45;
+  border-color: #235b45;
+  color: #ffffff;
+}
+
+/* RASPORED KARTICA */
+
+.newsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.newsCard {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e1e8df;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(17, 57, 43, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.newsCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(17, 57, 43, 0.12);
+}
+
+/* FOTOGRAFIJA */
+
+.newsImage {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.newsImage img {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.newsCard:hover .newsImage img {
+  transform: scale(1.04);
+}
+
+.newsCategory {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #235b45;
+  color: #ffffff;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* SADRŽAJ KARTICE */
+
+.newsContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 25px;
+}
+
+.newsDate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #65766c;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.newsDate svg {
+  color: #43846a;
+}
+
+.newsContent h3 {
+  color: #173e32;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.newsContent p {
+  color: #65766c;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+.readMore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  color: #235b45;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.readMore svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.readMore:hover svg {
+  transform: translateX(5px);
+}
+
+/* PRAZNA KATEGORIJA */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 65px 20px;
+  background: #ffffff;
+  border: 1px solid #e1e8df;
+  border-radius: 16px;
+  color: #43846a;
+}
+
+.emptyState h3 {
+  color: #173e32;
+  font-size: 22px;
+  margin: 20px 0 10px;
+}
+
+.emptyState p {
+  color: #65766c;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .newsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 380px;
+    background-position: 65% center;
+  }
+
+  .heroContainer {
+    padding: 45px 24px;
+  }
+
+  .heroContent p {
+    font-size: 15px;
+  }
+
+  .newsSection {
+    padding: 60px 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .newsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsImage {
+    height: 220px;
+  }
+
+  .newsContent {
+    padding: 22px;
+  }
+
+  .categoryButton {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  .sectionLabel::before,
+  .sectionLabel::after {
+    width: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsCard,
+  .newsImage img,
+  .categoryButton,
+  .readMore svg {
+    transition: none;
+  }
+}

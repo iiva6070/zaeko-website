@@ -17,7 +17,9 @@ export function Navbar() {
     },
     { href: "/zastita-od-pozara", label: "Zaštita od požara" },
     { href: "/rjesenja-i-licence", label: "Rješenja i licence" },
+    { href: "/novosti", label: "Novosti" },
   ];
+  
 
   return (
     <header className="zaeko-header">
