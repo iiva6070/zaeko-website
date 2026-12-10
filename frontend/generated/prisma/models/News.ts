@@ -517,18 +517,6 @@ export type EnumNewsCategoryFieldUpdateOperationsInput = {
   set?: $Enums.NewsCategory
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type NewsCreateWithoutAuthorInput = {
   id?: string
   title: string
