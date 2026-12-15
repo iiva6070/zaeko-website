@@ -36,7 +36,7 @@ const navigation = [
     name: "Novosti",
     href: "/admin/novosti",
     icon: Newspaper,
-    available: false,
+    available: true,
   },
   {
     name: "Rješenja i licence",

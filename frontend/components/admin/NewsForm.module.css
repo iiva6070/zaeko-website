@@ -1,0 +1,240 @@
+
+.form {
+  width: 100%;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid #e2e8df;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.cardHeading {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e6ebe3;
+}
+
+.cardHeading h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #173e32;
+}
+
+.cardHeading p {
+  margin: 0;
+  color: #839087;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* POLJA FORME */
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.formGroup label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #294b39;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dce4d9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #173e32;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: #527b62;
+  box-shadow: 0 0 0 3px rgba(82, 123, 98, 0.12);
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: #98a49a;
+}
+
+.formGroup textarea {
+  resize: vertical;
+  line-height: 1.7;
+  min-height: 100px;
+}
+
+.formGroup .contentInput {
+  min-height: 260px;
+}
+
+.characterCount {
+  align-self: flex-end;
+  font-size: 11px;
+  color: #839087;
+}
+
+.requiredNote {
+  margin: 0;
+  color: #839087;
+  font-size: 12px;
+}
+
+/* DESNA KOLONA */
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px 15px;
+  border: 2px dashed #d5e0d3;
+  border-radius: 10px;
+  background: #f8faf7;
+  color: #789482;
+  text-align: center;
+}
+
+.uploadPlaceholder strong {
+  font-size: 14px;
+  color: #526b5b;
+}
+
+.uploadPlaceholder span {
+  font-size: 12px;
+  color: #839087;
+}
+
+/* DUGMAD */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.draftButton,
+.publishButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.draftButton {
+  border: 1px solid #c9dbca;
+  background: #f0f5ef;
+  color: #235b45;
+}
+
+.draftButton:hover:not(:disabled) {
+  background: #e0e9df;
+}
+
+.publishButton {
+  border: 1px solid #235b45;
+  background: #235b45;
+  color: #ffffff;
+}
+
+.publishButton:hover:not(:disabled) {
+  background: #173e32;
+}
+
+.draftButton:disabled,
+.publishButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* GREŠKE */
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #efd0d0;
+  border-radius: 8px;
+  background: #fff2f2;
+  color: #a33b3b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.error svg {
+  flex-shrink: 0;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONZIVNI DIZAJN */
+
+@media (max-width: 1100px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .formCard {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .formGrid,
+  .sideColumn {
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
