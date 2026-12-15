@@ -1,0 +1,275 @@
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 30px;
+  border-radius: 14px;
+  background: linear-gradient(
+    110deg,
+    #173e32,
+    #367557
+  );
+  color: #ffffff;
+}
+
+.pageHeading h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pageHeading p {
+  margin: 0;
+  color: #d2e0d6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* STATISTIKA */
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.statCard {
+  padding: 24px;
+  border: 1px solid #e2e8df;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(23, 62, 50, 0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(23, 62, 50, 0.07);
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 12px;
+  background: #e6efe5;
+  color: #235b45;
+}
+
+.statTop strong {
+  color: #173e32;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.statCard h3 {
+  margin: 0 0 7px;
+  color: #294b39;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.statCard p {
+  margin: 0;
+  color: #839087;
+  font-size: 12px;
+}
+
+/* POSLJEDNJE OBJAVE */
+
+.recentSection {
+  padding: 28px;
+  border: 1px solid #e2e8df;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e6ebe3;
+  color: #527b62;
+}
+
+.sectionHeading h2 {
+  margin: 0 0 7px;
+  color: #173e32;
+  font-size: 20px;
+}
+
+.sectionHeading p {
+  margin: 0;
+  color: #839087;
+  font-size: 13px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin-bottom: 20px;
+  border-radius: 18px;
+  background: #eef3ec;
+  color: #789482;
+}
+
+.emptyState h3 {
+  margin: 0 0 10px;
+  color: #294b39;
+  font-size: 16px;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #839087;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e6ebe3;
+}
+
+.newsRow:last-child {
+  border-bottom: none;
+}
+
+.newsInfo strong {
+  display: block;
+  color: #294b39;
+  font-size: 14px;
+}
+
+.newsInfo span {
+  display: block;
+  margin-top: 6px;
+  color: #839087;
+  font-size: 12px;
+}
+
+.publishedStatus,
+.draftStatus {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.publishedStatus {
+  background: #e4f2e4;
+  color: #367557;
+}
+
+.draftStatus {
+  background: #f5eedf;
+  color: #94713a;
+}
+
+/* RESPONZIVNI DIZAJN */
+
+@media (max-width: 1300px) {
+  .statisticsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    display: flex;
+  flex-direction: column;
+  gap: 24px;
+  }
+
+  .pageHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    padding:22px;
+  }
+
+  .pageHeading h1 {
+    font-size: 25px;
+  }
+
+  .welcomeBanner {
+    padding: 25px;
+  }
+
+  .welcomeIcon {
+    display: none;
+  }
+
+  .statisticsGrid {
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 16px;
+  }
+
+  .statTop strong {
+    font-size: 26px;
+  }
+
+  .statIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .statCard h3 {
+    font-size: 13px;
+  }
+
+  .recentSection {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statCard {
+    transition: none;
+  }
+}

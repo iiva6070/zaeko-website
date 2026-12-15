@@ -1,0 +1,354 @@
+
+.adminLayout {
+  min-height: 100dvh;
+  display: flex;
+  background: #f0f2ec;
+  color: #173e32;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  padding: 30px 20px 20px;
+  background: linear-gradient(
+    160deg,
+    #153b2e,
+    #102e24
+  );
+  color: #ffffff;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #c1d9c4;
+  flex-shrink: 0;
+}
+
+.logo strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #abc5b2;
+}
+
+.navigationSection {
+  flex: 1;
+}
+
+.navigationLabel {
+  display: block;
+  margin: 0 12px 18px;
+  color: #92b19e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.navLink,
+.disabledLink {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 13px;
+  border-radius: 9px;
+  color: #d2e0d6;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.navLink svg,
+.disabledLink svg {
+  flex-shrink: 0;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.activeLink {
+  background: #35634f;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.activeArrow {
+  margin-left: auto;
+}
+
+.disabledLink {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* DONJI DIO SIDEBARA */
+
+.sidebarBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.websiteLink,
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #d2e0d6;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.websiteLink:hover,
+.logoutButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.logoutButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sidebarDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sidebarCopyright {
+  padding: 8px 13px 0;
+  color: #92b19e;
+  font-size: 11px;
+}
+
+.logoutError {
+  padding: 8px 13px;
+  color: #ffb8b8;
+  font-size: 12px;
+}
+
+/* GLAVNI SADRŽAJ */
+
+.mainArea {
+  width: calc(100% - 270px);
+  min-width: 0;
+  margin-left: 270px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 78px;
+  padding: 15px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e6dd;
+  box-sizing: border-box;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #839087;
+  font-size: 13px;
+}
+
+.breadcrumb strong {
+  color: #294b39;
+  font-weight: 600;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #e4eee3;
+  border-radius: 50%;
+  color: #235b45;
+  flex-shrink: 0;
+}
+
+.userInfo strong {
+  display: block;
+  color: #173e32;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.userInfo span {
+  display: block;
+  margin-top: 4px;
+  color: #839087;
+  font-size: 11px;
+}
+
+.mainContent {
+  padding: 35px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* MOBILNA NAVIGACIJA */
+
+.menuButton,
+.closeMenu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.overlay {
+  display: none;
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .mainArea {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .menuButton,
+  .closeMenu {
+    display: flex;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(10, 30, 23, 0.55);
+    border: none;
+    backdrop-filter: blur(3px);
+  }
+
+  .mainContent {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    min-height: 68px;
+    padding: 12px 16px;
+  }
+
+  .breadcrumb > span,
+  .breadcrumb > svg {
+    display: none;
+  }
+
+  .userInfo {
+    display: none;
+  }
+
+  .mainContent {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .navLink {
+    transition: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
