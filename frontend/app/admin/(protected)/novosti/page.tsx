@@ -1,5 +1,6 @@
 
 import { redirect } from "next/navigation";
+import { NewsActions } from "../../../../components/admin/NewsActions";
 
 import {
   Newspaper,
@@ -133,51 +134,62 @@ export default async function AdminNewsPage() {
         ) : (
           <div className={styles.tableWrapper}>
             <table className={styles.newsTable}>
-              <thead>
+             <thead>
                 <tr>
                   <th>Naslov</th>
                   <th>Kategorija</th>
                   <th>Datum kreiranja</th>
                   <th>Status</th>
+                  <th>Akcije</th>
                 </tr>
               </thead>
 
-              <tbody>
-                {news.map((item) => (
-                  <tr key={item.id}>
-                    <td className={styles.newsTitle}>
-                      {item.title}
-                    </td>
+              
+<tbody>
+  {news.map((item) => (
+    <tr key={item.id}>
+      <td className={styles.newsTitle}>
+        {item.title}
+      </td>
 
-                    <td>
-                      {categoryLabels[item.category]}
-                    </td>
+      <td>
+        {categoryLabels[item.category]}
+      </td>
 
-                    <td>
-                      {item.createdAt.toLocaleDateString(
-                        "sr-Latn-BA",
-                        {
-                          timeZone: "Europe/Sarajevo",
-                        }
-                      )}
-                    </td>
+      <td>
+        {item.createdAt.toLocaleDateString(
+          "sr-Latn-BA",
+          {
+            timeZone: "Europe/Sarajevo",
+          }
+        )}
+      </td>
 
-                    <td>
-                      <span
-                        className={
-                          item.published
-                            ? styles.publishedStatus
-                            : styles.draftStatus
-                        }
-                      >
-                        {item.published
-                          ? "Objavljeno"
-                          : "Nacrt"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+      <td>
+        <span
+          className={
+            item.published
+              ? styles.publishedStatus
+              : styles.draftStatus
+          }
+        >
+          {item.published
+            ? "Objavljeno"
+            : "Nacrt"}
+        </span>
+      </td>
+
+      <td>
+        <NewsActions
+          id={item.id}
+          title={item.title}
+          published={item.published}
+        />
+      </td>
+    </tr>
+  ))}
+</tbody>
+
             </table>
           </div>
         )}

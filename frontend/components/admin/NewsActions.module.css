@@ -1,0 +1,107 @@
+
+.actionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ZAJEDNIČKI STILOVI */
+
+.publishButton,
+.unpublishButton,
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* OBJAVLJIVANJE */
+
+.publishButton {
+  background: #235b45;
+  color: #ffffff;
+}
+
+.publishButton:hover:not(:disabled) {
+  background: #173e32;
+}
+
+/* POVLAČENJE OBJAVE */
+
+.unpublishButton {
+  background: #f5eedf;
+  border-color: #e8dcc2;
+  color: #94713a;
+}
+
+.unpublishButton:hover:not(:disabled) {
+  background: #ebe0c8;
+}
+
+/* BRISANJE */
+
+.deleteButton {
+  width: 36px;
+  padding: 8px;
+  background: #fceaea;
+  border-color: #efd0d0;
+  color: #b53b3b;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: #b53b3b;
+  color: #ffffff;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* GREŠKE */
+
+.error {
+  margin: 0;
+  color: #b53b3b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ANIMACIJA */
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+
+  .actions button {
+    transition: none;
+  }
+}
